@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nachrichten</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nachrichten">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#5b6cff">
+<link rel="icon" id="fav" href="data:,">
+<link rel="apple-touch-icon" id="touch" href="">
+<style>
+:root{
+  --bg1:#dfe6ff;--bg2:#f4dfff;--bg3:#d9f3ff;
+  --text:#111322;--sub:rgba(17,19,34,.58);
+  --glass:rgba(255,255,255,.52);--glass-strong:rgba(255,255,255,.72);
+  --edge:rgba(255,255,255,.85);--edge-low:rgba(120,130,170,.22);
+  --accent:#4f5dff;--accent-text:#fff;
+  --shadow:0 10px 30px rgba(60,70,130,.16);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg1:#12142b;--bg2:#241338;--bg3:#0e2236;
+    --text:#f2f3fb;--sub:rgba(242,243,251,.6);
+    --glass:rgba(40,44,70,.5);--glass-strong:rgba(52,56,86,.7);
+    --edge:rgba(255,255,255,.2);--edge-low:rgba(0,0,0,.4);
+    --accent:#7380ff;--shadow:0 10px 30px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+  --bg1:#12142b;--bg2:#241338;--bg3:#0e2236;
+  --text:#f2f3fb;--sub:rgba(242,243,251,.6);
+  --glass:rgba(40,44,70,.5);--glass-strong:rgba(52,56,86,.7);
+  --edge:rgba(255,255,255,.2);--edge-low:rgba(0,0,0,.4);
+  --accent:#7380ff;--shadow:0 10px 30px rgba(0,0,0,.4);
+}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;min-height:100%;color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  background:
+    radial-gradient(60% 40% at 10% 0%,var(--bg2),transparent 70%),
+    radial-gradient(50% 40% at 100% 20%,var(--bg3),transparent 70%),
+    var(--bg1);
+  background-attachment:fixed;
+}
+.wrap{max-width:520px;margin:0 auto;padding:18px 16px 60px}
+header{display:flex;align-items:center;gap:12px;margin:6px 4px 18px}
+.logo{width:46px;height:46px;border-radius:14px;flex:none}
+h1{font-size:28px;letter-spacing:-.02em;margin:0;font-weight:700}
+header p{margin:2px 0 0;color:var(--sub);font-size:14px}
+.glass{
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);
+  border:1px solid var(--edge);border-bottom-color:var(--edge-low);border-right-color:var(--edge-low);
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.5);
+  border-radius:24px;
+}
+.card{padding:16px;margin-bottom:14px}
+h2{font-size:13px;font-weight:600;color:var(--sub);margin:0 0 10px 2px;letter-spacing:.01em}
+label{display:block;font-size:13px;color:var(--sub);margin:12px 2px 6px}
+input[type=text],input[type=number],textarea{
+  width:100%;font:inherit;font-size:16px;color:var(--text);
+  background:var(--glass-strong);border:1px solid var(--edge-low);border-radius:14px;padding:11px 13px;outline:none;
+}
+textarea{resize:vertical;min-height:70px}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  font:inherit;font-size:14px;color:var(--text);cursor:pointer;
+  padding:8px 14px;border-radius:999px;background:var(--glass-strong);border:1px solid var(--edge-low);
+}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--accent-text);border-color:transparent}
+.icons{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.icons::-webkit-scrollbar{display:none}
+.ic{
+  flex:none;width:52px;height:52px;border-radius:13px;border:2px solid transparent;padding:0;cursor:pointer;
+  background:none;position:relative;
+}
+.ic[aria-pressed=true]{border-color:var(--accent)}
+.appicon{width:100%;height:100%;border-radius:11px;display:grid;place-items:center;overflow:hidden}
+.appicon svg{width:60%;height:60%;fill:#fff}
+.appicon img{width:100%;height:100%;object-fit:cover}
+.upload{display:grid;place-items:center;color:var(--accent);background:var(--glass-strong);border-radius:11px;width:100%;height:100%}
+.upload svg{width:24px;height:24px;fill:currentColor}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.btn{
+  width:100%;font:inherit;font-size:17px;font-weight:600;border:0;border-radius:18px;padding:15px;cursor:pointer;
+  color:var(--accent-text);background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 80%,#fff),var(--accent));
+  box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.45);
+}
+.btn:active{transform:scale(.985)}
+.btn.ghost{background:var(--glass-strong);color:var(--text);box-shadow:none;border:1px solid var(--edge-low);font-size:15px;font-weight:500;padding:11px}
+/* Notification look */
+.notif{
+  display:flex;gap:11px;align-items:flex-start;padding:12px 14px;border-radius:24px;
+  background:var(--glass-strong);
+  -webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);
+  border:1px solid var(--edge);border-bottom-color:var(--edge-low);
+  box-shadow:0 12px 34px rgba(30,35,80,.22),inset 0 1px 0 rgba(255,255,255,.55);
+}
+.notif .appicon{width:38px;height:38px;flex:none;border-radius:9px}
+.notif .meta{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--sub);margin-bottom:1px}
+.notif .meta b{font-weight:600;letter-spacing:.01em}
+.notif .t{font-size:15px;font-weight:600;line-height:1.25;margin:1px 0 0}
+.notif .b{font-size:15px;line-height:1.3;margin:1px 0 0;white-space:pre-wrap;word-break:break-word}
+.notif>div:last-child{min-width:0;flex:1}
+.preview{padding:14px}
+.queue{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.queue li{display:flex;align-items:center;gap:10px;font-size:15px;padding:8px 6px 8px 10px;border-radius:16px;background:var(--glass-strong)}
+.queue .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.queue .cd{color:var(--sub);font-variant-numeric:tabular-nums;font-size:14px}
+.queue button{border:0;background:none;color:var(--accent);font:inherit;font-size:14px;cursor:pointer;padding:6px 8px}
+.empty{color:var(--sub);font-size:14px;padding:6px 4px}
+.note{color:var(--sub);font-size:13px;line-height:1.45;margin:4px 6px 0}
+#stage{position:fixed;left:0;right:0;top:0;z-index:50;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 0;pointer-events:none;display:grid;gap:8px;max-width:560px;margin:0 auto}
+#stage .notif{pointer-events:auto;animation:drop .5s cubic-bezier(.2,1.1,.3,1) both;cursor:pointer}
+#stage .notif.out{animation:lift .35s ease-in both}
+@keyframes drop{from{transform:translateY(-130%) scale(.96);opacity:0}to{transform:none;opacity:1}}
+@keyframes lift{to{transform:translateY(-130%);opacity:0}}
+@media (prefers-reduced-motion:reduce){#stage .notif,#stage .notif.out{animation-duration:.01s}}
+.theme{margin-left:auto;border:0;cursor:pointer;width:40px;height:40px;border-radius:50%;color:var(--text);display:grid;place-items:center}
+.theme svg{width:20px;height:20px;fill:currentColor}
+</style>
+</head>
+<body>
+<div id="stage" aria-live="polite"></div>
+<div class="wrap">
+  <header>
+    <canvas class="logo" id="logo" width="180" height="180"></canvas>
+    <div><h1>Benachrichtigung</h1><p>Eigene Mitteilungen planen und anzeigen</p></div>
+    <button class="theme glass" id="theme" aria-label="Darstellung wechseln"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.5 0-1-.2-1.4A6 6 0 0 1 13.4 3.2C13 3 12.5 3 12 3z"/></svg></button>
+  </header>
+
+  <section class="glass card preview" aria-label="Vorschau">
+    <h2>Vorschau</h2>
+    <div id="prev"></div>
+  </section>
+
+  <section class="glass card">
+    <h2>Vorlage</h2>
+    <div class="chips" id="tpl"></div>
+
+    <label for="app">Absendername (Kopfzeile)</label>
+    <input type="text" id="app" value="Nachrichten" maxlength="40">
+
+    <label>Symbol</label>
+    <div class="icons" id="icons"></div>
+
+    <label for="ttl">Titel</label>
+    <input type="text" id="ttl" maxlength="80">
+
+    <label for="bdy">Text</label>
+    <textarea id="bdy" maxlength="240"></textarea>
+
+    <label for="tm">Angezeigte Zeit</label>
+    <input type="text" id="tm" value="jetzt" maxlength="14">
+  </section>
+
+  <section class="glass card">
+    <h2>Wann soll sie erscheinen?</h2>
+    <div class="chips" id="delays"></div>
+    <label for="sec">Verzögerung in Sekunden</label>
+    <input type="number" id="sec" min="0" max="86400" value="5" inputmode="numeric">
+    <div style="height:14px"></div>
+    <button class="btn" id="go">Benachrichtigung planen</button>
+    <div style="height:10px"></div>
+    <button class="btn ghost" id="perm">Systembenachrichtigungen erlauben</button>
+  </section>
+
+  <section class="glass card">
+    <h2>Geplant</h2>
+    <ul class="queue" id="queue"></ul>
+    <div class="empty" id="none">Noch nichts geplant.</div>
+  </section>
+  <p class="note">Zum Auslösen muss diese Seite geöffnet bleiben. Auf dem Home-Bildschirm erscheint sie als Glocke mit dem Namen „Nachrichten“. Das Systemfenster zeigt je nach Gerät immer den Namen der Seite; die Darstellung oben bleibt frei wählbar.</p>
+</div>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var P='<svg viewBox="0 0 24 24"><path d="';
+  var ICONS={
+    msg:{n:'Nachricht',bg:'linear-gradient(180deg,#5ff07a,#12b83a)',s:P+'M12 3C6.5 3 2 6.6 2 11.2c0 2.5 1.4 4.8 3.6 6.3L4.8 21l4-1.9c1 .3 2 .4 3.2.4 5.5 0 10-3.6 10-8.3S17.5 3 12 3z"/></svg>'},
+    mail:{n:'Mail',bg:'linear-gradient(180deg,#5fb8ff,#1678f0)',s:P+'M3 6.5C3 5.7 3.7 5 4.5 5h15c.8 0 1.5.7 1.5 1.5v.3l-9 5.7-9-5.7v-.3zm0 3 9 5.6 9-5.6v8c0 .8-.7 1.5-1.5 1.5h-15c-.8 0-1.5-.7-1.5-1.5v-8z"/></svg>'},
+    wallet:{n:'Zahlung',bg:'linear-gradient(180deg,#4a4f66,#1c1f2e)',s:P+'M4 6h14a2 2 0 0 1 2 2v1h-5a3 3 0 0 0 0 6h5v1a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm11 5h6v2h-6a1 1 0 0 1 0-2z"/></svg>'},
+    cal:{n:'Kalender',bg:'linear-gradient(180deg,#ff8c85,#ee3a30)',s:P+'M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V2zm-2 7v10h14V9H5z"/></svg>'},
+    phone:{n:'Anruf',bg:'linear-gradient(180deg,#6df08a,#1fae44)',s:P+'M6.6 3h3l1.4 4-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4 1.4v3c0 1.1-.9 2-2 2C10.8 18.4 5.600 13.200 5 5c0-1.100.900-2 1.600-2z"/></svg>'},
+    bell:{n:'Erinnerung',bg:'linear-gradient(180deg,#ffb45a,#f27a0a)',s:P+'M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6v-5c0-3.100-1.600-5.600-4.500-6.300V4a1.500 1.500 0 0 0-3 0v.7C7.600 5.400 6 7.900 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>'},
+    shield:{n:'Sicherheit',bg:'linear-gradient(180deg,#9b8cff,#5a3fe0)',s:P+'M12 2 4 5v6c0 5 3.400 9.300 8 11 4.600-1.700 8-6 8-11V5l-8-3zm-1 14-3.500-3.500 1.400-1.400L11 13.200l4.100-4.100 1.400 1.400L11 16z"/></svg>'}
+  };
+  var TPL=[
+    {k:'Geld',app:'Zahlung',ic:'wallet',t:'Geld erhalten',b:'Du hast 10.000,00 € von deinem Bruder erhalten.'},
+    {k:'Nachricht',app:'Nachrichten',ic:'msg',t:'Mama',b:'Rufst du mich kurz zurück?'},
+    {k:'Termin',app:'Kalender',ic:'cal',t:'Zahnarzt in 15 Minuten',b:'Heute, 14:30 Uhr'},
+    {k:'Verpasster Anruf',app:'Telefon',ic:'phone',t:'Verpasster Anruf',b:'Papa hat dich angerufen.'},
+    {k:'Sicherheit',app:'Sicherheit',ic:'shield',t:'Neue Anmeldung',b:'Dein Konto wurde auf einem neuen Gerät verwendet.'}
+  ];
+  var DELAYS=[['Sofort',0],['5 Sek.',5],['30 Sek.',30],['1 Min.',60],['5 Min.',300]];
+  var st={icon:'msg',custom:null};
+
+  function iconHTML(){
+    if(st.icon==='custom'&&st.custom)return '<div class="appicon"><img alt="" src="'+st.custom+'"></div>';
+    var i=ICONS[st.icon];return '<div class="appicon" style="background:'+i.bg+'">'+i.s+'</div>';
+  }
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function notifHTML(n){
+    return '<div class="notif">'+n.icon+'<div><div class="meta"><b>'+esc(n.app)+'</b><span>'+esc(n.tm)+'</span></div>'+
+      (n.t?'<div class="t">'+esc(n.t)+'</div>':'')+(n.b?'<div class="b">'+esc(n.b)+'</div>':'')+'</div></div>';
+  }
+  function current(){
+    return{app:$('app').value.trim()||'Nachrichten',t:$('ttl').value.trim(),b:$('bdy').value.trim(),tm:$('tm').value.trim()||'jetzt',icon:iconHTML(),iconKey:st.icon,custom:st.custom};
+  }
+  function renderPrev(){ $('prev').innerHTML=notifHTML(current()); }
+
+  /* Icon picker */
+  function renderIcons(){
+    var h='';
+    Object.keys(ICONS).forEach(function(k){
+      h+='<button class="ic" data-k="'+k+'" aria-pressed="'+(st.icon===k)+'" aria-label="'+ICONS[k].n+'"><div class="appicon" style="background:'+ICONS[k].bg+'">'+ICONS[k].s+'</div></button>';
+    });
+    if(st.custom)h+='<button class="ic" data-k="custom" aria-pressed="'+(st.icon==='custom')+'" aria-label="Eigenes Bild"><div class="appicon"><img alt="" src="'+st.custom+'"></div></button>';
+    h+='<button class="ic" id="up" aria-label="Bild aus Galerie wählen"><div class="upload"><svg viewBox="0 0 24 24"><path d="M11 5v6H5v2h6v6h2v-6h6v-2h-6V5z"/></svg></div></button>';
+    $('icons').innerHTML=h;
+  }
+  $('icons').addEventListener('click',function(e){
+    var b=e.target.closest('.ic');if(!b)return;
+    if(b.id==='up'){$('file').click();return}
+    st.icon=b.dataset.k;renderIcons();renderPrev();
+  });
+  var f=document.createElement('input');f.type='file';f.accept='image/*';f.id='file';f.hidden=true;document.body.appendChild(f);
+  f.addEventListener('change',function(){
+    var file=f.files&&f.files[0];if(!file)return;
+    var r=new FileReader();
+    r.onload=function(){
+      var im=new Image();
+      im.onload=function(){
+        var c=document.createElement('canvas');c.width=c.height=128;var x=c.getContext('2d');
+        var s=Math.min(im.width,im.height);
+        x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,128,128);
+        st.custom=c.toDataURL('image/jpeg',.85);st.icon='custom';renderIcons();renderPrev();
+      };
+      im.src=r.result;
+    };
+    r.readAsDataURL(file);f.value='';
+  });
+
+  /* Templates and delays */
+  $('tpl').innerHTML=TPL.map(function(t,i){return '<button class="chip" data-i="'+i+'" aria-pressed="false">'+t.k+'</button>'}).join('');
+  $('tpl').addEventListener('click',function(e){
+    var b=e.target.closest('.chip');if(!b)return;
+    var t=TPL[+b.dataset.i];
+    $('app').value=t.app;$('ttl').value=t.t;$('bdy').value=t.b;st.icon=t.ic;
+    Array.prototype.forEach.call($('tpl').children,function(c){c.setAttribute('aria-pressed',c===b)});
+    renderIcons();renderPrev();
+  });
+  $('delays').innerHTML=DELAYS.map(function(d){return '<button class="chip" data-s="'+d[1]+'" aria-pressed="'+(d[1]===5)+'">'+d[0]+'</button>'}).join('');
+  $('delays').addEventListener('click',function(e){
+    var b=e.target.closest('.chip');if(!b)return;
+    $('sec').value=b.dataset.s;
+    Array.prototype.forEach.call($('delays').children,function(c){c.setAttribute('aria-pressed',c===b)});
+  });
+  ['app','ttl','bdy','tm'].forEach(function(i){$(i).addEventListener('input',renderPrev)});
+
+  /* Scheduling */
+  var queue=[],uid=0;
+  function renderQueue(){
+    $('none').style.display=queue.length?'none':'block';
+    $('queue').innerHTML=queue.map(function(q){
+      var s=Math.max(0,Math.ceil((q.at-Date.now())/1000));
+      var txt=s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' Min.':s+' Sek.';
+      return '<li><span class="nm">'+esc(q.n.app+': '+(q.n.t||q.n.b))+'</span><span class="cd">'+txt+'</span><button data-id="'+q.id+'">Löschen</button></li>';
+    }).join('');
+  }
+  $('queue').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    queue=queue.filter(function(q){return q.id!==+b.dataset.id});renderQueue();
+  });
+  function show(n){
+    var d=document.createElement('div');d.innerHTML=notifHTML(n);
+    var el=d.firstChild;$('stage').appendChild(el);
+    try{if(navigator.vibrate)navigator.vibrate([60,40,60])}catch(e){}
+    var gone=false;
+    function close(){if(gone)return;gone=true;el.classList.add('out');setTimeout(function(){el.remove()},380)}
+    el.addEventListener('click',close);setTimeout(close,6000);
+    try{
+      if('Notification' in window&&Notification.permission==='granted'&&document.hidden){
+        new Notification(n.t||n.app,{body:n.b,icon:n.custom||undefined,tag:'n'+Date.now()});
+      }
+    }catch(e){}
+  }
+  $('go').addEventListener('click',function(){
+    var n=current();
+    if(!n.t&&!n.b){$('ttl').focus();return}
+    var s=Math.max(0,parseInt($('sec').value,10)||0);
+    if(s===0){show(n);return}
+    queue.push({id:++uid,at:Date.now()+s*1000,n:n});renderQueue();
+  });
+  setInterval(function(){
+    var now=Date.now(),due=queue.filter(function(q){return q.at<=now});
+    if(due.length){queue=queue.filter(function(q){return q.at>now});due.forEach(function(q){show(q.n)})}
+    if(queue.length||due.length)renderQueue();
+  },500);
+  $('perm').addEventListener('click',function(){
+    var b=$('perm');
+    if(!('Notification' in window)){b.textContent='Auf diesem Gerät nicht verfügbar';return}
+    Notification.requestPermission().then(function(p){
+      b.textContent=p==='granted'?'Systembenachrichtigungen erlaubt':'Nicht erlaubt';
+    }).catch(function(){b.textContent='Nicht verfügbar'});
+  });
+
+  /* Theme */
+  $('theme').addEventListener('click',function(){
+    var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+    r.dataset.theme=dark?'light':'dark';
+  });
+
+  /* Bell app icon (canvas, also used for home screen) */
+  function drawBell(c){
+    var x=c.getContext('2d'),w=c.width;
+    var g=x.createLinearGradient(0,0,w,w);g.addColorStop(0,'#7a8bff');g.addColorStop(1,'#3a2fd0');
+    x.fillStyle=g;x.fillRect(0,0,w,w);
+    var r=x.createRadialGradient(w*.28,w*.2,0,w*.28,w*.2,w*.75);
+    r.addColorStop(0,'rgba(255,255,255,.55)');r.addColorStop(1,'rgba(255,255,255,0)');
+    x.fillStyle=r;x.fillRect(0,0,w,w);
+    x.save();x.scale(w/24,w/24);x.translate(0,0);
+    var k=.62;x.translate(12*(1-k),12*(1-k)+.2);x.scale(k,k);
+    x.shadowColor='rgba(20,10,120,.45)';x.shadowBlur=1.2;x.shadowOffsetY=.5;
+    x.fillStyle='#fff';
+    x.fill(new Path2D('M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6v-5c0-3.1-1.6-5.6-4.5-6.3V4a1.5 1.5 0 0 0-3 0v.7C7.6 5.4 6 7.9 6 11v5l-2 2v1h16v-1l-2-2z'));
+    x.restore();
+  }
+  var lg=$('logo');drawBell(lg);
+  var big=document.createElement('canvas');big.width=big.height=180;drawBell(big);
+  var url=big.toDataURL('image/png');
+  $('touch').href=url;$('fav').href=url;
+
+  renderIcons();
+  $('app').value='Zahlung';$('ttl').value='Geld erhalten';$('bdy').value='Du hast 10.000,00 € von deinem Bruder erhalten.';st.icon='wallet';
+  Array.prototype.forEach.call($('tpl').children,function(c,i){c.setAttribute('aria-pressed',i===0)});
+  renderIcons();renderPrev();renderQueue();
+})();
+</script>
+</body>
+</html>
