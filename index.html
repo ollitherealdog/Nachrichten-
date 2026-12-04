@@ -327,6 +327,18 @@ input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);
     }).catch(function(){b.textContent='Nicht verfügbar'});
   });
 
+  /* Beim ersten Tippen automatisch nach Erlaubnis fragen */
+  function ask(){
+    document.removeEventListener('pointerdown',ask);
+    try{
+      if('Notification' in window&&Notification.permission==='default'){
+        var p=Notification.requestPermission(function(){});
+        if(p&&p.then)p.then(function(r){if(r==='granted')$('perm').textContent='Systembenachrichtigungen erlaubt'}).catch(function(){});
+      }
+    }catch(e){}
+  }
+  document.addEventListener('pointerdown',ask);
+
   /* Theme */
   $('theme').addEventListener('click',function(){
     var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
