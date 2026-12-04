@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Nachrichten">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#5b6cff">
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIk5hY2hyaWNodGVuIiwgInNob3J0X25hbWUiOiAiTmFjaHJpY2h0ZW4iLCAic3RhcnRfdXJsIjogIi4iLCAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwgImJhY2tncm91bmRfY29sb3IiOiAiIzEyMTQyYiIsICJ0aGVtZV9jb2xvciI6ICIjNWI2Y2ZmIiwgImljb25zIjogW3sic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjRiV3h1Y3owaWFIUjBjRG92TDNkM2R5NTNNeTV2Y21jdk1qQXdNQzl6ZG1jaUlIWnBaWGRDYjNnOUlqQWdNQ0F4T0RBZ01UZ3dJajQ4WkdWbWN6NDhiR2x1WldGeVIzSmhaR2xsYm5RZ2FXUTlJbWNpSUhneFBTSXdJaUI1TVQwaU1DSWdlREk5SWpFaUlIa3lQU0l4SWo0OGMzUnZjQ0J2Wm1aelpYUTlJakFpSUhOMGIzQXRZMjlzYjNJOUlpTTNZVGhpWm1ZaUx6NDhjM1J2Y0NCdlptWnpaWFE5SWpFaUlITjBiM0F0WTI5c2IzSTlJaU16WVRKbVpEQWlMejQ4TDJ4cGJtVmhja2R5WVdScFpXNTBQanh5WVdScFlXeEhjbUZrYVdWdWRDQnBaRDBpYUNJZ1kzZzlJaTR5T0NJZ1kzazlJaTR5SWlCeVBTSXVOelVpUGp4emRHOXdJRzltWm5ObGREMGlNQ0lnYzNSdmNDMWpiMnh2Y2owaUkyWm1aaUlnYzNSdmNDMXZjR0ZqYVhSNVBTSXVOVFVpTHo0OGMzUnZjQ0J2Wm1aelpYUTlJakVpSUhOMGIzQXRZMjlzYjNJOUlpTm1abVlpSUhOMGIzQXRiM0JoWTJsMGVUMGlNQ0l2UGp3dmNtRmthV0ZzUjNKaFpHbGxiblErUEM5a1pXWnpQanh5WldOMElIZHBaSFJvUFNJeE9EQWlJR2hsYVdkb2REMGlNVGd3SWlCbWFXeHNQU0oxY213b0kyY3BJaTgrUEhKbFkzUWdkMmxrZEdnOUlqRTRNQ0lnYUdWcFoyaDBQU0l4T0RBaUlHWnBiR3c5SW5WeWJDZ2phQ2tpTHo0OFp5QjBjbUZ1YzJadmNtMDlJblJ5WVc1emJHRjBaU2d6TXk0MklETXlMaklwSUhOallXeGxLRE11TnpJcElpQm1hV3hzUFNJalptWm1JajQ4Y0dGMGFDQmtQU0pOTVRJZ01qSmhNaUF5SURBZ01DQXdJREl0TW1ndE5HRXlJRElnTUNBd0lEQWdNaUF5ZW0wMkxUWjJMVFZqTUMwekxqRXRNUzQyTFRVdU5pMDBMalV0Tmk0elZqUmhNUzQxSURFdU5TQXdJREFnTUMweklEQjJMamRETnk0MklEVXVOQ0EySURjdU9TQTJJREV4ZGpWc0xUSWdNbll4YURFMmRpMHhiQzB5TFRKNklpOCtQQzluUGp3dmMzWm5QZ289IiwgInNpemVzIjogImFueSIsICJ0eXBlIjogImltYWdlL3N2Zyt4bWwifV19">
 <link rel="icon" id="fav" href="data:,">
 <link rel="apple-touch-icon" id="touch" href="">
 <style>
@@ -178,7 +179,7 @@ input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);
     <ul class="queue" id="queue"></ul>
     <div class="empty" id="none">Noch nichts geplant.</div>
   </section>
-  <p class="note">Zum Auslösen muss diese Seite geöffnet bleiben. Auf dem Home-Bildschirm erscheint sie als Glocke mit dem Namen „Nachrichten“. Das Systemfenster zeigt je nach Gerät immer den Namen der Seite; die Darstellung oben bleibt frei wählbar.</p>
+  <p class="note">Zuerst „Systembenachrichtigungen erlauben“ tippen, dann kommen echte Mitteilungen des Geräts. Auf dem Home-Bildschirm erscheint sie als Glocke mit dem Namen „Nachrichten“. Das Systemfenster zeigt je nach Gerät immer den Namen der Seite; die Darstellung oben bleibt frei wählbar.</p>
 </div>
 
 <script>
@@ -281,18 +282,30 @@ input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);
     var b=e.target.closest('button');if(!b)return;
     queue=queue.filter(function(q){return q.id!==+b.dataset.id});renderQueue();
   });
+  var ICON='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3YThiZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzYTJmZDAiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9Ii4yOCIgY3k9Ii4yIiByPSIuNzUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIuNTUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIGZpbGw9InVybCgjaCkiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMy42IDMyLjIpIHNjYWxlKDMuNzIpIiBmaWxsPSIjZmZmIj48cGF0aCBkPSJNMTIgMjJhMiAyIDAgMCAwIDItMmgtNGEyIDIgMCAwIDAgMiAyem02LTZ2LTVjMC0zLjEtMS42LTUuNi00LjUtNi4zVjRhMS41IDEuNSAwIDAgMC0zIDB2LjdDNy42IDUuNCA2IDcuOSA2IDExdjVsLTIgMnYxaDE2di0xbC0yLTJ6Ii8+PC9nPjwvc3ZnPgo=';
+  var swReg=null;
+  try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(function(r){swReg=r}).catch(function(){})}catch(e){}
+  function sys(n){
+    try{
+      if(swReg&&'Notification' in window&&Notification.permission==='granted'){
+        swReg.showNotification(n.t||n.app,{body:n.b,icon:n.custom||ICON,tag:'n'+Date.now(),renotify:true,vibrate:[60,40,60]});
+        return true;
+      }
+      else if('Notification' in window&&Notification.permission==='granted'){
+        new Notification(n.t||n.app,{body:n.b,icon:n.custom||ICON,tag:'n'+Date.now()});
+        return true;
+      }
+    }catch(e){}
+    return false;
+  }
   function show(n){
+    if(sys(n))return;
     var d=document.createElement('div');d.innerHTML=notifHTML(n);
     var el=d.firstChild;$('stage').appendChild(el);
     try{if(navigator.vibrate)navigator.vibrate([60,40,60])}catch(e){}
     var gone=false;
     function close(){if(gone)return;gone=true;el.classList.add('out');setTimeout(function(){el.remove()},380)}
     el.addEventListener('click',close);setTimeout(close,6000);
-    try{
-      if('Notification' in window&&Notification.permission==='granted'&&document.hidden){
-        new Notification(n.t||n.app,{body:n.b,icon:n.custom||undefined,tag:'n'+Date.now()});
-      }
-    }catch(e){}
   }
   $('go').addEventListener('click',function(){
     var n=current();
